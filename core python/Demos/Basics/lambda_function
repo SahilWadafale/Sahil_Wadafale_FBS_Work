@@ -1,0 +1,3 @@
+SI = lambda p,r,i : (p*r*i)/100
+res=SI(1000,5,2)
+print("Simple Interest is:",res)
