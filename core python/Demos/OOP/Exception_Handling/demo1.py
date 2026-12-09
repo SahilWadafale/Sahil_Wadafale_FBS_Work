@@ -60,21 +60,49 @@
 
 ### else & finally block 
 
-import sys
+# import sys
 
+# try:
+#     num1 = float(input("Enter first number: "))
+#     num2 = float(input("Enter second number: "))
+#     result = num1 / num2
+#     print("Result: ", result)
+# except ZeroDivisionError as e:
+#     print("Error: Division by zero is not allowed.", e)
+# except ValueError as e:
+#     print("Error: Invalid input. Please enter numeric values.", e)
+# except Exception as e:
+#     print("An unexpected error occurred:", e)
+# else:
+#     print("Division operation completed successfully.")
+# finally:
+#     sys.exit(0)         # when we use sys.exit() then finally block will not be executed. It will terminate the program immediately.
+#     print("Execution of the program is complete.")
+
+# raise 
+# raise keyword is used to raise an exception manually. It can be used to raise built-in exceptions or user-defined exceptions.
+
+# try:
+#     num1 = float(input("Enter first number: "))
+#     num2 = float(input("Enter second number: "))
+    
+#     if num2 <= 0:
+#         raise Exception("zero se divide nahi kar sakte") 
+#     else:
+#         result = num1 / num2
+#         print("Result: ", result)
+# except Exception as e:
+#     print(e)
+
+# user defined exception 
+# user defined exception is a custom exception that is defined by the user. It can be used to raise specific exceptions that are not covered by built-in exceptions.
+
+from userdef import Ageerror
 try:
-    num1 = float(input("Enter first number: "))
-    num2 = float(input("Enter second number: "))
-    result = num1 / num2
-    print("Result: ", result)
-except ZeroDivisionError as e:
-    print("Error: Division by zero is not allowed.", e)
-except ValueError as e:
-    print("Error: Invalid input. Please enter numeric values.", e)
-except Exception as e:
-    print("An unexpected error occurred:", e)
-else:
-    print("Division operation completed successfully.")
-finally:
-    sys.exit(0)         # when we use sys.exit() then finally block will not be executed. It will terminate the program immediately.
-    print("Execution of the program is complete.")
+    age = int(input("Enter your age: "))
+    if age < 18:
+        raise Ageerror(age)
+    else:
+        print("You are eligible to coding.")
+except Ageerror as e:
+    print(e)
