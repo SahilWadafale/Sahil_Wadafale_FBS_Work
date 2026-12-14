@@ -12,6 +12,10 @@ class student:
     def getSroll(self):
         return self.sroll
 
+    def display(self):
+        print("Name: ",self.sname)
+        print("Roll: ",self.sroll)
+
     def __str__(self):
         return self.sname + " " + self.sroll
 
@@ -46,15 +50,20 @@ s3=student("vishvajit","103")
 # -pickle.dump(obj=, file_object) 
 # -pickle.load(file_object)
 
-f = open("student.txt",'rb+')
+f = open("student.txt",'wb+')
 # pickle.dump(s1,f)
 # d=pickle.load(f)
 # print(str(d))
 
 # how multiple objects can be pickled in a single file?
 list1=[s1,s2,s3]
-d=[]
-# pickle.dump(list1,f)
+# d=[]
+pickle.dump(list1,f)
+f.seek(0)
 d=pickle.load(f)
-print(str(d[0]))
+# print(str(d[0]))
+
+for i in d:
+    i.display()
+
 f.close()
