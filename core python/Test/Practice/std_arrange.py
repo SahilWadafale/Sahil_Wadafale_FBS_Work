@@ -46,10 +46,18 @@ def sort(li):
 print("After Sorting")
 sort(li)
 
-with open("student.txt",'wb+') as f:
+# with open("student.txt",'wb+') as f:
+#     for i in li:
+#         pickle.dump(i,f)
+#     f.seek(0)
+#     for i in range(len(li)):
+#         d=pickle.load(f)
+#         print(str(d))
+
+with open("studen.txt",'w') as f:
     for i in li:
-        pickle.dump(i,f)
-    f.seek(0)
-    for i in range(len(li)):
-        d=pickle.load(f)
-        print(str(d))
+        f.write(str(i)+"\n")
+    # f.seek(0)
+    # for i in range(len(li)):
+    #     d=f.readline()
+    #     print(d)
